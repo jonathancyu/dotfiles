@@ -16,14 +16,19 @@ mise -E air bootstrap --dry-run
 mise -E air bootstrap
 ```
 
-On the work Mac use `-E pro`, skip the Air global config step, and keep
-work-managed packages separate. Back up conflicting files before applying.
+On the Pro, use mise with support for `mise dot`. Review the shared and Pro manifests before trusting those two files. Keep the existing global config backed up if present.
 
-The Air links the shared `.zshrc` and `.tmux.conf` directly and uses Rex.
-The Pro links `profiles/pro.zshrc` and `profiles/pro.tmux.conf`. Both load
-their shared counterparts from ~/dotfiles. The Pro adds Homebrew paths,
-Kitty config, Vite+ when installed, the t3 alias, AWS helpers and tmux Alt-A.
-Run `mise bootstrap repos apply` to restore the five pinned Zsh plugins.
+```sh
+cd ~/dotfiles
+mise -E pro dot apply ~/.config/mise/config.toml
+mise -E pro install
+mise -E pro bootstrap --dry-run
+mise -E pro bootstrap
+```
+
+The Pro uses Homebrew for mise, tmux, Neovim and native utilities. Docker Desktop stays under IT management. On Air install Docker Desktop separately if needed. Keep Git identity, credentials, per-account shell helpers and keys outside this repository. The optional Pro file ~/.config/dotfiles/pro.local.zsh holds local aliases including the asl helper used by tmux Alt-A. Restrict it to the owner.
+
+The air-tools and pro-tools manifests define machine defaults. Project pins take precedence through mise shims. Both profiles include cloudflared. Use local Wrangler dependencies for Workers. The global Kitty theme is Catppuccin Macchiato. Air uses Rex and does not install Kitty. The Pro uses Kitty, links the existing tmux tree and loads the shared shell through profiles/pro.zshrc. Keep Raycast, ChatGPT, Cursor (Grok Build) and T3 Code Nightly installed through their existing channels.
 
 ## AeroSpace shortcuts
 
@@ -73,11 +78,11 @@ fi
 - `profiles/air-tools.toml` links to `~/.config/mise/config.toml`. Edit the
   version pins there and run `mise install` from home. Project pins take
   precedence. Zsh uses mise shims.
-- `mise.air.toml` declares AeroSpace, Kitty, Spotify, Google Drive and
+- `mise.air.toml` declares AeroSpace, Spotify, Google Drive and
   JetBrains Mono Nerd Font. Preview with `mise -E air bootstrap packages apply --dry-run`,
   then run `mise -E air bootstrap packages apply` in an interactive terminal.
   Google Drive uses Google's system installer and needs admin authorization.
-- The cask backend stores receipts and Kitty wrappers under /opt/homebrew
+- The cask backend stores receipts under /opt/homebrew
   without requiring the brew executable. AeroSpace uses its upstream ZIP.
   Update its pinned app version, URL, checksum and artifact together with
   the CLI version and bin_path in air-tools.toml.

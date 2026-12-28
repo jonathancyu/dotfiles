@@ -13,16 +13,18 @@ alternate_ai_app = "Codex"
 "~/.local/share/zsh/plugins/zsh-completions" = { url = "https://github.com/zsh-users/zsh-completions.git", ref = "8052f273b09baf70d9049f829d93b646e31b3c40" }
 
 [dotfiles]
+"~/.config/kitty/kitty.conf" = ".config/kitty/kitty.conf"
+"~/.config/kitty/themes" = ".config/kitty/themes"
+"~/.config/kitty/catppuccin-kitty" = ".config/kitty/catppuccin-kitty"
+"~/.config/kitty/current-theme.conf" = ".config/kitty/current-theme.conf"
 "~/.zshrc" = { source = ".zshrc", mode = "symlink" }
 "~/.config/lazygit" = ".config/lazygit"
 "~/.config/nvim" = ".config/nvim"
 "~/.config/starship.toml" = ".config/starship.toml"
 "~/.aerospace.toml" = { source = "profiles/aerospace.toml.tera", mode = "template" }
 "~/.tmux.conf" = ".tmux.conf"
-"~/.tmux/plugins/tpm" = ".tmux/plugins/tpm"
 "~/.local/scripts" = ".local/scripts"
 "~/.config/themes.jsonc" = ".config/themes.jsonc"
-"~/.config/atuin" = ".config/atuin"
 
 [tools]
 watchexec = "2.9.1"

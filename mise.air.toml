@@ -4,6 +4,8 @@ terminal_app = "Rex"
 ai_app = "ChatGPT"
 
 [dotfiles]
+"~/.config/atuin" = ".config/atuin"
+"~/.tmux/plugins/tpm" = ".tmux/plugins/tpm"
 "~/.zprofile" = "profiles/air.zprofile"
 "~/.config/yazi" = ".config/yazi"
 "~/.config/rex" = ".config/rex"
@@ -12,7 +14,6 @@ ai_app = "ChatGPT"
 [bootstrap.packages]
 "brew-cask:google-drive" = { os = "macos", adopt = true }
 "brew-cask:spotify" = { adopt = true, os = "macos" }
-"brew-cask:kitty" = { adopt = true, os = "macos" }
 "brew-cask:font-jetbrains-mono-nerd-font" = { adopt = true, os = "macos" }
 
 [bootstrap.packages."macos-app:aerospace"]

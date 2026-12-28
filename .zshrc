@@ -42,7 +42,7 @@ _personal_hook() {
   fi
   source "$file"
 }
-_personal_hook starship init zsh
+[[ $TERM == dumb ]] || _personal_hook starship init zsh
 zvm_after_init_commands+=('_personal_hook atuin init zsh --disable-up-arrow')
 [[ "$TERM" == xterm-kitty ]] && alias ssh="kitty +kitten ssh"
 alias l='ls -alG'
