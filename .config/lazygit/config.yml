@@ -1,3 +1,2 @@
 git:
-  log:
-    order: default
+  log: {}
