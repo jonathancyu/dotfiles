@@ -315,3 +315,17 @@ function y() {
 
 source /Users/jonathan/.daytona.completion_script.zsh
 eval "$(mise activate zsh)"
+
+# Vite+ bin (https://viteplus.dev)
+. "/Users/jonathan/.config/vite-plus/env"
+
+# Read GitHub credentials once per shell session instead of on every gh invocation.
+() {
+  setopt localoptions noxtrace
+  [[ -z "${GH_TOKEN:-}" && -z "${GITHUB_TOKEN:-}" ]] || return 0
+  (( $+commands[gh] )) || return 0
+  local session_gh_token
+  if session_gh_token="$(command gh auth token --hostname github.com 2>/dev/null)" && [[ -n "$session_gh_token" ]]; then
+    export GH_TOKEN="$session_gh_token"
+  fi
+}

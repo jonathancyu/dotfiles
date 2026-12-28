@@ -12,14 +12,9 @@
   },
   "buffer_font_size": 13.0,
   "agent_servers": {
-    "cursor": {
+    "opencode": {
       "type": "registry"
-    },
-    "codex": {
-      "default_config_options": {
-        "model": "gpt-5.4",
-      },
-    },
+    }
   },
   "git_panel": {
     "dock": "right",
@@ -44,4 +39,10 @@
   "autosave": "on_focus_change",
   "max_tabs": 1,
   "relative_line_numbers": "enabled",
+  "context_servers": {
+    "posthog": {
+      "enabled": true,
+      "url": "https://mcp.posthog.com/mcp"
+    }
+  },
 }
