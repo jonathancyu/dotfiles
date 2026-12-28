@@ -1,26 +1,29 @@
 # Mac dotfiles
 
 Use Git, Zsh and a recent mise with `mise bootstrap repos` and `mise dot`.
-Clone into ~/dotfiles. Install the GUI apps and shell tools separately.
+Clone into ~/dotfiles. On the Air install standalone mise in ~/.local/bin first.
+The Air profile manages the tools and applications listed below.
 Review the checkout before trusting it.
 
 ```sh
+export PATH="$HOME/.local/bin:$PATH"
 cd ~/dotfiles
 git submodule update --init .tmux/plugins/tpm .config/kitty/catppuccin-kitty
 mise trust
+mise -E air dot apply ~/.config/mise/config.toml
+MISE_NPM_PACKAGE_MANAGER=npm MISE_NPM_SHELL_OUT=true mise -E air install
 mise -E air bootstrap --dry-run
 mise -E air bootstrap
 ```
 
-Use `-E pro` instead on the work Mac. Back up conflicting files before
-applying. The profiles are additive. If repurposing a Pro, unlink
-~/.config/dotfiles/work.zsh before using the personal profile.
+On the work Mac use `-E pro`, skip the Air global config step, and keep
+work-managed packages separate. Back up conflicting files before applying.
 
-The shared .zshrc uses mise shims and five pinned plugin checkouts.
-Run `mise bootstrap repos apply` to restore the plugins independently.
-The Air profile links Rex. The Pro links Kitty and the work shell additions,
-including Vite+ when installed, the t3 alias and AWS helpers. The work
-link also enables tmux Alt-A.
+The Air links the shared `.zshrc` and `.tmux.conf` directly and uses Rex.
+The Pro links `profiles/pro.zshrc` and `profiles/pro.tmux.conf`. Both load
+their shared counterparts from ~/dotfiles. The Pro adds Homebrew paths,
+Kitty config, Vite+ when installed, the t3 alias, AWS helpers and tmux Alt-A.
+Run `mise bootstrap repos apply` to restore the five pinned Zsh plugins.
 
 ## AeroSpace shortcuts
 
@@ -34,13 +37,27 @@ The base settings in `mise.toml` apply unless a profile overrides them.
 | `mise.air.toml` | Rex | ChatGPT | Codex |
 | `mise.pro.toml` | kitty | Grok Build | ChatGPT |
 
-Always specify the profile when applying. A plain `mise dot apply` uses
-the default apps. After editing, run this from ~/dotfiles, substituting
-`pro` on the work Mac.
+## Automatic AeroSpace reload
+
+Bootstrap installs the user LaunchAgent `dev.mise.dotfiles-aerospace`.
+It starts at login and runs `mise watch` in ~/dotfiles, using the profile
+selected at installation. The agent records the path of the mise executable used to install it.
+Save the template, mise.toml or the active profile to render and reload
+AeroSpace. A rejected reload restores the previous file. Edit the sources,
+since another save can overwrite edits to ~/.aerospace.toml.
+
+Run these from ~/dotfiles with `-E pro` instead of `-E air` on the Pro.
+Reapply the agent after changing its definition or switching profiles.
 
 ```sh
-mise -E air dot apply ~/.aerospace.toml && aerospace reload-config --warnings-as-errors
+mise -E air bootstrap macos launchd-agents apply
+mise -E air bootstrap macos launchd-agents status
+tail -f ~/Library/Logs/dotfiles-aerospace.log
 ```
+
+For a one-off refresh use `mise -E air run --force aerospace-sync`.
+Always specify the profile when applying. Plain `mise dot apply` uses
+the default apps.
 
 On a Mac that still has the old repo symlink, remove just that link before
 the first apply. Preserve any edits in the checkout before updating it.
@@ -51,14 +68,21 @@ if [ "$(readlink ~/.aerospace.toml)" = "$HOME/dotfiles/.aerospace.toml" ]; then
 fi
 ```
 
-## Node tools
+## Air software
 
-To reproduce the Air's global Node and CLI versions on a new machine,
-run these once. Existing project pins take precedence.
-
-```sh
-mise use -g node@26.15.1
-MISE_NPM_PACKAGE_MANAGER=npm MISE_NPM_SHELL_OUT=true mise use -g npm:pnpm@12.30.1 npm:@openai/codex@0.180.0
-```
+- `profiles/air-tools.toml` links to `~/.config/mise/config.toml`. Edit the
+  version pins there and run `mise install` from home. Project pins take
+  precedence. Zsh uses mise shims.
+- `mise.air.toml` declares AeroSpace, Kitty, Spotify, Google Drive and
+  JetBrains Mono Nerd Font. Preview with `mise -E air bootstrap packages apply --dry-run`,
+  then run `mise -E air bootstrap packages apply` in an interactive terminal.
+  Google Drive uses Google's system installer and needs admin authorization.
+- The cask backend stores receipts and Kitty wrappers under /opt/homebrew
+  without requiring the brew executable. AeroSpace uses its upstream ZIP.
+  Update its pinned app version, URL, checksum and artifact together with
+  the CLI version and bin_path in air-tools.toml.
+- Install Rex, ChatGPT, Chrome, Tailscale, Claude Code and the licensed
+  Berkeley Mono fonts separately. Keep authentication and font files out
+  of Git. Neovim and tmux manage their own plugins.
 
 Check with `mise -E air dot status` or `mise -E pro dot status`.

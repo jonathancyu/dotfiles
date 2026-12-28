@@ -63,6 +63,23 @@ rex.action{
 }
 rex.bind("alt+s", "sessionizer")
 
+rex.action{
+  name = "lazygit",
+  title = "Open LazyGit in New Tab",
+  run = function()
+    local process = rex.block.call("com.superlogical.terminal", "process", {})
+    local fg = process.foreground or process.child
+    rex.session.new_window{
+      window_label = "LazyGit",
+      layout = rex.layout.block{
+        flavor = "com.superlogical.terminal.shell",
+        options = { cwd = fg.cwd, command = { "lazygit" } },
+      },
+    }
+  end,
+}
+rex.bind("ctrl+g", "lazygit")
+
 -- Let editors and nested multiplexers handle their own split navigation.
 local handles_splits = { nvim = true, vim = true, tmux = true, zellij = true }
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do

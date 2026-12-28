@@ -1,6 +1,6 @@
-# Shared shell. Only the Pro profile links the work additions.
 typeset -U path
-path=("$HOME/.local/bin" "$HOME/.local/scripts" /opt/homebrew/bin /opt/homebrew/sbin $path)
+path=("$HOME/.local/bin" "$HOME/.local/scripts" $path)
+[[ -d /Applications/kitty.app/Contents/MacOS ]] && path+=(/Applications/kitty.app/Contents/MacOS)
 export EDITOR=nvim
 # Shims resolve per-project versions without running mise at shell startup.
 path=("$HOME/.local/share/mise/shims" "$HOME/.atuin/bin" $path)
@@ -9,7 +9,7 @@ HISTSIZE=50000
 SAVEHIST=50000
 setopt share_history hist_ignore_dups hist_ignore_space
 plugins_dir="$HOME/.local/share/zsh/plugins"
-fpath=("$plugins_dir/zsh-completions/src" /opt/homebrew/share/zsh/site-functions $fpath)
+fpath=("$plugins_dir/zsh-completions/src" "$HOME/.local/share/zsh/site-functions" $fpath)
 autoload -Uz compinit
 dumps=(~/.zcompdump(N.mh-24))
 if (( $#dumps )); then
@@ -36,9 +36,9 @@ unset plugin plugins_dir dumps
 _personal_hook() {
   (( $+commands[$1] )) || return 0
   local file="$HOME/.cache/zsh/$1.zsh"
-  if [[ ! -s $file || ${commands[$1]} -nt $file ]]; then
+  if [[ ! -s $file || ${commands[$1]} -nt $file || ~/.config/mise/config.toml -nt $file ]]; then
     mkdir -p "$HOME/.cache/zsh"
-    command "$@" > "$file.$$" && mv "$file.$$" "$file" || return
+    command "$@" > "$file.$$" && mv "$file.$$" "$file" || { rm -f "$file.$$"; return 1; }
   fi
   source "$file"
 }
@@ -89,7 +89,3 @@ function y() {
 	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
 	rm -f -- "$tmp"
 }
-
-if [[ -r ~/.config/dotfiles/work.zsh ]]; then
-  source ~/.config/dotfiles/work.zsh
-fi

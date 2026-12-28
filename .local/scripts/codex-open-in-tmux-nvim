@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/scripts:$HOME/.local/bin:$PATH"
+PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$HOME/.local/scripts:/usr/local/bin:$PATH"
 
 KITTY_APP="/Applications/kitty.app"
 TMUX="${TMUX_BIN:-tmux}"

@@ -1,3 +1,8 @@
+# Set up Homebrew before the shared shell initializes completions.
+path+=(/opt/homebrew/bin /opt/homebrew/sbin)
+fpath+=(/opt/homebrew/share/zsh/site-functions)
+source "$HOME/dotfiles/.zshrc"
+
 # Secrets
 if command -v security > /dev/null 2>&1; then
     export ANTHROPIC_API_KEY=$(security find-generic-password -a "$USER" -s 'ANTHROPIC_API_KEY' -w)

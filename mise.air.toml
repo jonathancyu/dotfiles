@@ -1,6 +1,24 @@
 [vars]
+profile = "air"
 terminal_app = "Rex"
 ai_app = "ChatGPT"
 
 [dotfiles]
+"~/.zprofile" = "profiles/air.zprofile"
+"~/.config/yazi" = ".config/yazi"
 "~/.config/rex" = ".config/rex"
+"~/.config/mise/config.toml" = { source = "profiles/air-tools.toml", mode = "symlink" }
+
+[bootstrap.packages]
+"brew-cask:google-drive" = { os = "macos", adopt = true }
+"brew-cask:spotify" = { adopt = true, os = "macos" }
+"brew-cask:kitty" = { adopt = true, os = "macos" }
+"brew-cask:font-jetbrains-mono-nerd-font" = { adopt = true, os = "macos" }
+
+[bootstrap.packages."macos-app:aerospace"]
+os = "macos"
+version = "0.22.2-Beta"
+url = "https://github.com/nikitabobko/AeroSpace/releases/download/v0.22.2-Beta/AeroSpace-v0.22.2-Beta.zip"
+sha256 = "1fa3e3e2ba4c83d583eb82eeeb885d5d3ff2c44301b287df124e6abd928b35e4"
+artifact = "AeroSpace-v0.22.2-Beta/AeroSpace.app"
+adopt = true

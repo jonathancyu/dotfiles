@@ -1,4 +1,6 @@
 [vars]
+profile = "default"
+extra_bin = "/usr/local/bin"
 terminal_app = "kitty"
 ai_app = "Grok Build"
 alternate_ai_app = "Codex"
@@ -21,3 +23,33 @@ alternate_ai_app = "Codex"
 "~/.local/scripts" = ".local/scripts"
 "~/.config/themes.jsonc" = ".config/themes.jsonc"
 "~/.config/atuin" = ".config/atuin"
+
+[tools]
+watchexec = "2.9.1"
+
+[tasks.aerospace-sync]
+description = "Render and reload AeroSpace, rolling back a rejected config"
+sources = ["profiles/aerospace.toml.tera", "mise.toml", "mise.{{ vars.profile }}.toml"]
+run = '''
+set -eu
+config="$HOME/.aerospace.toml"
+test -f "$config" && test ! -L "$config" || { echo "Apply dotfiles first" >&2; exit 1; }
+backup=$(mktemp "$config.XXXXXX")
+trap 'rm -f "$backup"' EXIT
+cp -p "$config" "$backup"
+mise -E "{{ vars.profile }}" dot apply "$config"
+if ! aerospace reload-config --no-gui --warnings-as-errors; then
+  mv -f "$backup" "$config"
+  echo "Reload failed. Restored previous AeroSpace config." >&2
+  exit 1
+fi
+'''
+
+[bootstrap.macos.launchd.agents.dotfiles-aerospace]
+program = "{{ mise_bin }}"
+args = ["exec", "--", "mise", "watch", "--debounce", "400ms", "--on-busy-update", "queue", "aerospace-sync"]
+working_directory = "~/dotfiles"
+environment = { MISE_ENV = "{{ vars.profile }}", PATH = "{{ env.HOME }}/.local/bin:{{ env.HOME }}/.local/share/mise/shims:{{ vars.extra_bin }}:/usr/bin:/bin:/usr/sbin:/sbin" }
+run_at_load = true
+keep_alive_on_failure = true
+stderr_path = "~/Library/Logs/dotfiles-aerospace.log"
