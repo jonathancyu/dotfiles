@@ -1,0 +1,10 @@
+# Review this MacBook Pro before migrating to mise
+
+Please audit this work Mac and recommend what belongs in my dotfiles. Start with a read-only review. Leave installed software, services, links, shell startup files and Git history unchanged. Do not run bootstrap, trust new configs, push changes or print secrets. Keep private employer details out of tracked files.
+
+1. Check the current branch and working tree. Compare the available Air configuration with this branch. The Air migration may still be local to that machine. Say which revisions you actually reviewed and flag missing files.
+2. Inventory intentionally installed tools, apps and services. Start with `brew leaves`, `brew list --versions`, `brew list --cask --versions`, `brew tap`, `brew services list` and `mise ls`. Check Mac App Store, standalone apps, language managers, global packages and project version pins. Distinguish dependencies from explicit installs and flag duplicates.
+3. Check actual consumers before recommending removal. Inspect PATH order, shell startup, IDE integrations, launchd jobs, scripts and absolute binary paths. Pay particular attention to Kitty, tmux, Grok Build, Vite+, AWS SSO, cloud SDKs, Java, Python, PostgreSQL and container tooling. Preserve company-managed software, VPN, security tools and required credentials. Never read or export credential values.
+4. Return a table with each item, version, source, evidence of use, proposed destination and confidence. Classify as shared, Pro-only, project-only, keep externally managed, removal candidate or ask me. Do not infer disuse from the absence of a shell command. The Air dropping Amp Beta does not decide its status here.
+5. Check actual mise support on this Mac, including architecture, native libraries, cask artifacts, licensing and admin requirements. Propose global tools, profile-specific packages and any necessary exceptions. Preserve Ctrl-T for Kitty and Ctrl-Tab for Grok Build. Avoid adding work startup overhead to the Air.
+6. Give me a prioritized migration plan with a before/after shell benchmark, compatibility checks, rollback and a short list of decisions. Stop for review before making changes.
