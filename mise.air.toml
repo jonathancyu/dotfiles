@@ -1,2 +1,6 @@
+[vars]
+terminal_app = "Rex"
+ai_app = "ChatGPT"
+
 [dotfiles]
 "~/.config/rex" = ".config/rex"

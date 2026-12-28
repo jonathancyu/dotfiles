@@ -20,8 +20,38 @@ The shared .zshrc uses mise shims and five pinned plugin checkouts.
 Run `mise bootstrap repos apply` to restore the plugins independently.
 The Air profile links Rex. The Pro links Kitty and the work shell additions,
 including Vite+ when installed, the t3 alias and AWS helpers. The work
-link also enables tmux Alt-A and changes AeroSpace Ctrl-Shift-C to ChatGPT.
-The open-terminal and open-ai scripts select apps by hardware model.
+link also enables tmux Alt-A.
+
+## AeroSpace shortcuts
+
+Mise renders `profiles/aerospace.toml.tera` into `~/.aerospace.toml`.
+Edit the template for bindings and the `[vars]` tables for app names.
+The base settings in `mise.toml` apply unless a profile overrides them.
+
+| Profile | Ctrl-T | Ctrl-Tab | Ctrl-Shift-C |
+| --- | --- | --- | --- |
+| Default | kitty | Grok Build | Codex |
+| `mise.air.toml` | Rex | ChatGPT | Codex |
+| `mise.pro.toml` | kitty | Grok Build | ChatGPT |
+
+Always specify the profile when applying. A plain `mise dot apply` uses
+the default apps. After editing, run this from ~/dotfiles, substituting
+`pro` on the work Mac.
+
+```sh
+mise -E air dot apply ~/.aerospace.toml && aerospace reload-config --warnings-as-errors
+```
+
+On a Mac that still has the old repo symlink, remove just that link before
+the first apply. Preserve any edits in the checkout before updating it.
+
+```sh
+if [ "$(readlink ~/.aerospace.toml)" = "$HOME/dotfiles/.aerospace.toml" ]; then
+  unlink ~/.aerospace.toml
+fi
+```
+
+## Node tools
 
 To reproduce the Air's global Node and CLI versions on a new machine,
 run these once. Existing project pins take precedence.

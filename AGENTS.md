@@ -1,0 +1,1 @@
+After all edits, run `mise -E air dot apply` from the repo root on the MacBook Air or `mise -E pro dot apply` on the MacBook Pro. If the rendered AeroSpace config changed, run `aerospace reload-config --warnings-as-errors`.

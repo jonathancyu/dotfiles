@@ -1,3 +1,8 @@
+[vars]
+terminal_app = "kitty"
+ai_app = "Grok Build"
+alternate_ai_app = "Codex"
+
 [bootstrap.repos]
 "~/.local/share/zsh/plugins/zsh-vi-mode" = { url = "https://github.com/jeffreytse/zsh-vi-mode.git", ref = "ae82b815984f31cf40ce3549fa80e49b3a6ba82f" }
 "~/.local/share/zsh/plugins/zsh-titles" = { url = "https://github.com/jreese/zsh-titles.git", ref = "116324bb384cc10b66eea5875782051e492e27e1" }
@@ -10,7 +15,7 @@
 "~/.config/lazygit" = ".config/lazygit"
 "~/.config/nvim" = ".config/nvim"
 "~/.config/starship.toml" = ".config/starship.toml"
-"~/.aerospace.toml" = ".aerospace.toml"
+"~/.aerospace.toml" = { source = "profiles/aerospace.toml.tera", mode = "template" }
 "~/.tmux.conf" = ".tmux.conf"
 "~/.tmux/plugins/tpm" = ".tmux/plugins/tpm"
 "~/.local/scripts" = ".local/scripts"
