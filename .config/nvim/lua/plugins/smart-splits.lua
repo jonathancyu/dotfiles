@@ -16,7 +16,15 @@ return {
 		{ '<C-k>', function() require('smart-splits').move_cursor_up() end, { 'n' } },
 		{ '<C-l>', function() require('smart-splits').move_cursor_right() end, { 'n' } },
 	},
-  setup = function()
-    require("smart-splits").setup()
+  opts = function()
+    if vim.env.REX_BLOCK and not vim.env.TMUX and not vim.env.ZELLIJ then
+      return {
+        multiplexer_integration = false,
+        at_edge = function(ctx)
+          vim.system({ "rex", "focus", "-s", vim.env.REX_BLOCK, ctx.direction })
+        end,
+      }
+    end
+    return {}
   end,
 }

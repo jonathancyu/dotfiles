@@ -41,7 +41,7 @@ Environment overrides:
   AWS_SOURCE_DIR         Local AWS directory (default: $HOME/.aws).
   REMOTE_CODEX_DIR       Remote Codex path (default: .codex, relative to remote $HOME).
   REMOTE_AWS_DIR         Remote AWS path (default: .aws, relative to remote $HOME).
-  NVM_VERSION            nvm release used by remote-install (default: v0.40.3).
+  NODE_VERSION           mise Node version used by remote-install (default: lts).
   SYNC_RETRIES           Retries after a dropped rsync connection (default: 5).
   SSH_CONNECT_TIMEOUT    Initial SSH/DERP handshake timeout in seconds (default: 30).
 
@@ -327,26 +327,10 @@ ensure_local_bin() {
 }
 
 install_node_and_codex() {
-  local nvm_version=${NVM_VERSION:-v0.40.3}
-  export NVM_DIR=${NVM_DIR:-$HOME/.nvm}
-  if [[ ! -s $NVM_DIR/nvm.sh ]]; then
-    log "installing nvm $nvm_version"
-    curl -fsSL "https://raw.githubusercontent.com/nvm-sh/nvm/$nvm_version/install.sh" | PROFILE=/dev/null bash
-  fi
-  # shellcheck source=/dev/null
-  source "$NVM_DIR/nvm.sh"
-  nvm install --lts
-  nvm alias default 'lts/*'
-  nvm use default
-  log 'installing current Codex CLI and pnpm'
-  npm install --global @openai/codex pnpm
-
-  # Dotfiles should not need to know nvm's version-specific installation path.
-  local executable resolved
-  for executable in node npm npx codex pnpm pnpx; do
-    resolved=$(command -v "$executable" 2>/dev/null || true)
-    [[ -n $resolved ]] && ln -sf "$resolved" "$HOME/.local/bin/$executable"
-  done
+  log 'installing Node, Codex CLI and pnpm with mise'
+  mise use --global "node@${NODE_VERSION:-lts}"
+  MISE_NPM_PACKAGE_MANAGER=npm MISE_NPM_SHELL_OUT=true mise use --global npm:@openai/codex npm:pnpm
+  export PATH="$HOME/.local/share/mise/shims:$PATH"
 }
 
 install_shell_tools() {
@@ -468,9 +452,12 @@ install_dotfiles() {
   destination=$HOME/$relative_dir
   clone_or_update "$repo" "$destination" dotfiles none
   install_dotfile_submodules "$destination"
+  if [[ -f "$destination/mise.toml" ]]; then
+    (cd "$destination" && mise trust ./mise.toml && mise bootstrap repos apply)
+  fi
   backup_dotfile_conflicts "$destination"
   log 'stowing dotfiles into the remote home directory'
-  stow --dir="$destination" --target="$HOME" --restow .
+  stow --dir="$destination" --target="$HOME" --ignore='^(mise(\.[a-z]+)?\.toml|profiles)$' --restow .
   install_tmux_plugins
 }
 
@@ -482,6 +469,7 @@ backup_dotfile_conflicts() {
   backup_root=$HOME/$STATE_DIR_REL/pre-stow/$timestamp
 
   while IFS= read -r -d '' relative; do
+    case "$relative" in mise*.toml|profiles/*) continue ;; esac
     source=$dotfiles_dir/$relative
     target=$HOME/$relative
     [[ -f $source || -L $source ]] || continue
@@ -560,8 +548,8 @@ remote_install() {
   umask 077
   install_base_packages
   ensure_local_bin
-  install_node_and_codex
   install_shell_tools
+  install_node_and_codex
   install_aws_cli
 
   if ((skip_dotfiles == 0)); then

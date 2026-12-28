@@ -1,0 +1,18 @@
+[bootstrap.repos]
+"~/.local/share/zsh/plugins/zsh-vi-mode" = { url = "https://github.com/jeffreytse/zsh-vi-mode.git", ref = "ae82b815984f31cf40ce3549fa80e49b3a6ba82f" }
+"~/.local/share/zsh/plugins/zsh-titles" = { url = "https://github.com/jreese/zsh-titles.git", ref = "116324bb384cc10b66eea5875782051e492e27e1" }
+"~/.local/share/zsh/plugins/fast-syntax-highlighting" = { url = "https://github.com/zdharma-continuum/fast-syntax-highlighting.git", ref = "4672ad5dd9ad68a7effc1476d65afb7c584ce2b3" }
+"~/.local/share/zsh/plugins/zsh-autosuggestions" = { url = "https://github.com/zsh-users/zsh-autosuggestions.git", ref = "85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5" }
+"~/.local/share/zsh/plugins/zsh-completions" = { url = "https://github.com/zsh-users/zsh-completions.git", ref = "8052f273b09baf70d9049f829d93b646e31b3c40" }
+
+[dotfiles]
+"~/.zshrc" = { source = ".zshrc", mode = "symlink" }
+"~/.config/lazygit" = ".config/lazygit"
+"~/.config/nvim" = ".config/nvim"
+"~/.config/starship.toml" = ".config/starship.toml"
+"~/.aerospace.toml" = ".aerospace.toml"
+"~/.tmux.conf" = ".tmux.conf"
+"~/.tmux/plugins/tpm" = ".tmux/plugins/tpm"
+"~/.local/scripts" = ".local/scripts"
+"~/.config/themes.jsonc" = ".config/themes.jsonc"
+"~/.config/atuin" = ".config/atuin"

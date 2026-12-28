@@ -1,6 +1,9 @@
 # Place a copy of this config to ~/.aerospace.toml
 # After that, you can edit ~/.aerospace.toml to your liking
 
+config-version = 2
+persistent-workspaces = ['1', '2', '3', '4', '5', 'C', 'O', 'P', 'S']
+
 # You can use it to add commands that run after login to macOS user session.
 # 'start-at-login' needs to be 'true' for 'after-login-command' to work
 # Available commands: https://nikitabobko.github.io/AeroSpace/commands
@@ -106,8 +109,9 @@ P = 'main'
 # All possible commands: https://nikitabobko.github.io/AeroSpace/commands
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#exec-and-forget
-ctrl-t = 'exec-and-forget open -a "/Applications/kitty.app/"'
-ctrl-shift-c = 'exec-and-forget open -a "/Applications/Codex.app/"'
+ctrl-t = 'exec-and-forget "$HOME/.local/scripts/open-terminal"'
+ctrl-tab = 'exec-and-forget "$HOME/.local/scripts/open-ai"'
+ctrl-shift-c = 'exec-and-forget if test -r "$HOME/.config/dotfiles/work.zsh"; then open -a ChatGPT; else open -a Codex; fi'
 ctrl-shift-r = 'exec-and-forget open -a "/Applications/Cursor.app/"'
 ctrl-shift-d = 'exec-and-forget open -a "/Users/jonathan/Applications/Software Factory.app/"'
 # ctrl-shift-c = 'exec-and-forget open -a "/Applications/Zed.app/"'

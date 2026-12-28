@@ -1,0 +1,14 @@
+#!/bin/zsh -f
+# AeroSpace Ctrl-Tab. Find a Mac's model identifier with: sysctl -n hw.model
+typeset -A ai_apps=(
+    'Mac17,3' 'ChatGPT'  # MacBook Air
+)
+default_ai='Grok Build'
+
+model=$(/usr/sbin/sysctl -n hw.model 2>/dev/null)
+app=${ai_apps[$model]:-$default_ai}
+if [[ $1 == --print ]]; then
+    print -r -- "$app"
+else
+    exec /usr/bin/open -a "$app"
+fi
